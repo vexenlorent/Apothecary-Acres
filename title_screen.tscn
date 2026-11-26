@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cw4gwycbfphrr"]
+
+[ext_resource type="Script" uid="uid://d0nf8o8a2wqjt" path="res://Scripts/Save & Load/saveManager.gd" id="1_05l2w"]
+[ext_resource type="Script" uid="uid://mhtfqb3mj207" path="res://Scripts/newGame.gd" id="1_v6p8y"]
+[ext_resource type="Script" uid="uid://bw0f75l7j2esw" path="res://Scripts/Save & Load/loadButton.gd" id="2_ak2if"]
+[ext_resource type="Texture2D" uid="uid://bqpc4b5gku2qg" path="res://assets/IMG_2879.jpg" id="3_ig5kc"]
+[ext_resource type="FontFile" uid="uid://cwgmbp2mqdc7h" path="res://assets/verdana.ttf" id="3_tpml5"]
+[ext_resource type="Script" uid="uid://ded54vggeeh5m" path="res://quit button.gd" id="5_hafda"]
+
+[node name="titleScreen" type="Control" unique_id=1472848214]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_05l2w")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=360837771]
+modulate = Color(0.5569533, 0.5569529, 0.55695313, 1)
+z_index = -1
+z_as_relative = false
+layout_mode = 0
+offset_left = -376.0
+offset_top = -298.0
+offset_right = 2288.0
+offset_bottom = 1367.0
+texture = ExtResource("3_ig5kc")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BoxContainer" type="BoxContainer" parent="." unique_id=1156874044]
+layout_mode = 0
+offset_left = 1772.0
+offset_top = 504.0
+offset_right = 1916.0
+offset_bottom = 672.0
+vertical = true
+
+[node name="Button" type="Button" parent="BoxContainer" unique_id=842986316]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_tpml5")
+theme_override_font_sizes/font_size = 24
+text = "New Game"
+flat = true
+alignment = 2
+script = ExtResource("1_v6p8y")
+
+[node name="Button2" type="Button" parent="BoxContainer" unique_id=1967321600]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_tpml5")
+theme_override_font_sizes/font_size = 24
+text = "Load Game"
+flat = true
+alignment = 2
+script = ExtResource("2_ak2if")
+
+[node name="FileDialog" type="FileDialog" parent="BoxContainer/Button2" unique_id=808789217]
+
+[node name="Button3" type="Button" parent="BoxContainer" unique_id=1850368929]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_tpml5")
+theme_override_font_sizes/font_size = 24
+text = "Options"
+flat = true
+alignment = 2
+
+[node name="Button4" type="Button" parent="BoxContainer" unique_id=1503306783]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_tpml5")
+theme_override_font_sizes/font_size = 24
+text = "Quit"
+flat = true
+alignment = 2
+script = ExtResource("5_hafda")
+
+[node name="Label" type="Label" parent="." unique_id=506831183]
+layout_mode = 0
+offset_left = 817.0
+offset_top = 133.0
+offset_right = 1063.0
+offset_bottom = 168.0
+theme_override_fonts/font = ExtResource("3_tpml5")
+theme_override_font_sizes/font_size = 28
+text = "Apothecary Acres"
+
+[node name="Label2" type="Label" parent="." unique_id=1462128031]
+layout_mode = 0
+offset_left = 1868.0
+offset_top = 1061.0
+offset_right = 1920.0
+offset_bottom = 1082.0
+theme_override_fonts/font = ExtResource("3_tpml5")
+theme_override_font_sizes/font_size = 16
+text = "v0.0.3"
+
+[connection signal="pressed" from="BoxContainer/Button" to="BoxContainer/Button" method="_on_button_pressed"]
+[connection signal="pressed" from="BoxContainer/Button2" to="BoxContainer/Button2" method="_on_load_button_pressed"]
+[connection signal="file_selected" from="BoxContainer/Button2/FileDialog" to="BoxContainer/Button2" method="_on_file_dialog_file_selected"]
+[connection signal="pressed" from="BoxContainer/Button4" to="BoxContainer/Button4" method="_on_quit_button_pressed"]
