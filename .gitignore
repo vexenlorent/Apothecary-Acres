@@ -1,4 +1,4 @@
-# Godot 4.2+ specific ignores
+ort# Godot 4.2+ specific ignores
 ~*.dll
 
 # Godot 4+ specific ignores
@@ -10,6 +10,7 @@
 export.cfg
 export_credentials.cfg
 *.tmp
+export_presets.cfg
 
 # Imported translations (automatically generated from CSV files)
 *.translation
