@@ -4,17 +4,18 @@ var file_dialog: FileDialog
 var is_saving: bool = true
 var selected_file_path: String = "user://saveGame.json"
 
-
 func _ready() -> void:
-	# Create a global FileDialog in code so any scene can use it
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	
 	file_dialog = FileDialog.new()
+	file_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
 	file_dialog.access = FileDialog.ACCESS_USERDATA
 	file_dialog.current_dir = "user://"
 	file_dialog.mode_overrides_title = false
 	file_dialog.filters = PackedStringArray(["*.json ; JSON Save Files"])
 	file_dialog.file_selected.connect(_on_file_dialog_file_selected)
 	add_child(file_dialog)
-
+	file_dialog.always_on_top = true
 
 # --- OPEN SAVE POPUP (Lets the player type a file name) ---
 func open_save_dialog() -> void:
@@ -24,7 +25,7 @@ func open_save_dialog() -> void:
 	file_dialog.current_file = selected_file_path.get_file()
 	file_dialog.invalidate()
 	file_dialog.popup_centered(Vector2i(600, 400))
-
+	file_dialog.always_on_top = true
 
 # --- OPEN LOAD POPUP (Lets the player pick an existing file) ---
 func open_load_dialog() -> void:
@@ -34,7 +35,7 @@ func open_load_dialog() -> void:
 	file_dialog.current_file = ""
 	file_dialog.invalidate()
 	file_dialog.popup_centered(Vector2i(600, 400))
-
+	file_dialog.always_on_top = true
 
 # --- RUNS AUTOMATICALLY WHEN THE PLAYER CLICKS SAVE OR OPEN IN THE DIALOG ---
 func _on_file_dialog_file_selected(path: String) -> void:

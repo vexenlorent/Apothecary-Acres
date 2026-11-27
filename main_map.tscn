@@ -1,13 +1,22 @@
 [gd_scene format=3 uid="uid://gdgq1eo5ic48"]
 
 [ext_resource type="Texture2D" uid="uid://c2ucpu46aq4cq" path="res://assets/3jrdsw149br21.png" id="1_5hk42"]
+[ext_resource type="Script" uid="uid://boqr7a777vbrf" path="res://Scripts/Save & Load/saveButton.gd" id="1_hio4h"]
 [ext_resource type="Script" uid="uid://rl7ywy6y60n7" path="res://Scripts/move.gd" id="1_km2bi"]
 [ext_resource type="Texture2D" uid="uid://bwlgnmrvnslgk" path="res://assets/farmer_base.png" id="3_5hk42"]
 [ext_resource type="Script" uid="uid://c7vomsi5kg67s" path="res://Scripts/joystick.gd" id="4_ob7o4"]
+[ext_resource type="Script" uid="uid://ca4xrruh584dy" path="res://optionsMenu.gd" id="5_v4mvp"]
+[ext_resource type="Script" uid="uid://b6v00ky0tyt33" path="res://quit button - Copy.gd" id="6_hio4h"]
+[ext_resource type="Shader" uid="uid://wolbw7qppquq" path="res://main_map.gdshader" id="6_qu338"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dyl4d"]
 radius = 8.0
 height = 32.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("6_qu338")
+shader_parameter/blur_amount = 2.5
+shader_parameter/tint_color = Color(0, 0, 0, 0.35)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fya7d"]
 atlas = ExtResource("3_5hk42")
@@ -194,6 +203,7 @@ animations = [{
 }]
 
 [node name="Node2D" type="Node2D" unique_id=1034035100]
+script = ExtResource("1_hio4h")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=146415492]
 y_sort_enabled = true
@@ -212,6 +222,59 @@ shape = SubResource("CapsuleShape2D_dyl4d")
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=393076380]
 position = Vector2(1, 0)
 zoom = Vector2(3, 3)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody2D/Camera2D" unique_id=199646587]
+script = ExtResource("5_v4mvp")
+
+[node name="ColorRect" type="ColorRect" parent="CharacterBody2D/Camera2D/CanvasLayer" unique_id=946329338]
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = -1
+anchor_left = 0.33100003
+anchor_top = 0.20500001
+anchor_right = 0.33100003
+anchor_bottom = 0.20500001
+offset_left = -821.52
+offset_top = -335.40002
+offset_right = 1374.48
+offset_bottom = 970.6
+color = Color(0, 0, 0, 0.73333335)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CharacterBody2D/Camera2D/CanvasLayer" unique_id=340137120]
+anchors_preset = -1
+anchor_left = 0.33200002
+anchor_top = 0.20400001
+anchor_right = 0.33200002
+anchor_bottom = 0.20400001
+offset_left = 220.55994
+offset_top = 212.68
+offset_right = 319.55994
+offset_bottom = 453.68
+
+[node name="Label" type="Label" parent="CharacterBody2D/Camera2D/CanvasLayer/VBoxContainer" unique_id=1232814660]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CharacterBody2D/Camera2D/CanvasLayer/VBoxContainer" unique_id=1044491769]
+layout_mode = 2
+text = "Resume"
+flat = true
+
+[node name="Button2" type="Button" parent="CharacterBody2D/Camera2D/CanvasLayer/VBoxContainer" unique_id=1214231515]
+layout_mode = 2
+text = "Options"
+flat = true
+
+[node name="Button3" type="Button" parent="CharacterBody2D/Camera2D/CanvasLayer/VBoxContainer" unique_id=909475623]
+layout_mode = 2
+text = "Save"
+flat = true
+
+[node name="Button4" type="Button" parent="CharacterBody2D/Camera2D/CanvasLayer/VBoxContainer" unique_id=90908368]
+layout_mode = 2
+text = "Quit"
+flat = true
+script = ExtResource("6_hio4h")
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="CharacterBody2D/Camera2D" unique_id=2064405559]
 offset_left = -286.0
@@ -235,3 +298,6 @@ frame_progress = 0.56924784
 [node name="AnimatedSprite2D1" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=991507708]
 sprite_frames = SubResource("SpriteFrames_57qmd")
 animation = &"walk_right"
+
+[connection signal="pressed" from="CharacterBody2D/Camera2D/CanvasLayer/VBoxContainer/Button3" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/Camera2D/CanvasLayer/VBoxContainer/Button4" to="CharacterBody2D/Camera2D/CanvasLayer/VBoxContainer/Button4" method="_on_quit_button_pressed"]
