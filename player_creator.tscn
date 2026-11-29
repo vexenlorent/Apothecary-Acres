@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dvqerhrlsqpi6"]
 
+[ext_resource type="Theme" uid="uid://7iju5yj1xu3r" path="res://theme.tres" id="1_hrh3q"]
 [ext_resource type="Script" uid="uid://bse5h3f1thb1b" path="res://Scripts/backButton.gd" id="2_ou6lm"]
 [ext_resource type="Script" uid="uid://ip5mddxhh2u8" path="res://Scripts/new_script.gd" id="2_sx7j5"]
 [ext_resource type="Script" uid="uid://d0nf8o8a2wqjt" path="res://Scripts/Save & Load/saveManager.gd" id="3_hrh3q"]
@@ -11,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_hrh3q")
 script = ExtResource("3_hrh3q")
 
 [node name="BoxContainer" type="BoxContainer" parent="." unique_id=459849737]
@@ -18,18 +20,11 @@ layout_mode = 0
 offset_right = 1928.0
 offset_bottom = 1084.0
 
-[node name="Button" type="Button" parent="." unique_id=255834234]
-layout_mode = 0
-offset_left = 1867.0
-offset_right = 1920.0
-offset_bottom = 31.0
-text = "Back"
-script = ExtResource("2_ou6lm")
-
 [node name="TabContainer" type="TabContainer" parent="." unique_id=1038343970]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+theme = ExtResource("1_hrh3q")
 current_tab = 7
 
 [node name="Shirt" type="Control" parent="TabContainer" unique_id=1296690851]
@@ -119,5 +114,14 @@ offset_right = 573.0
 offset_bottom = 43.0
 text = "TEMPORARY"
 
-[connection signal="pressed" from="Button" to="Button" method="_on_button_pressed"]
+[node name="Button" type="Button" parent="." unique_id=255834234]
+layout_mode = 0
+offset_left = 1867.0
+offset_right = 1920.0
+offset_bottom = 31.0
+theme = ExtResource("1_hrh3q")
+text = "Back"
+script = ExtResource("2_ou6lm")
+
 [connection signal="pressed" from="TabContainer/Other/Button2" to="." method="open_save_dialog"]
+[connection signal="pressed" from="Button" to="Button" method="_on_button_pressed"]
