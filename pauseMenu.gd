@@ -1,14 +1,12 @@
 extends CanvasLayer
 
-# Add the file paths of any scenes where the pause menu should NOT open
 @export var excluded_scenes: Array[String] = [
 	"res://player_creator.tscn",
-	"res://title_screen.tscn"
+	"res://title_screen.tscn",
+	"res://options.tscn"
 ]
 
 func _ready() -> void:
-	# Keep a high layer so it renders above your game UI and HUDs
-	layer = 100
 	hide()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -26,9 +24,11 @@ func open_menu() -> void:
 	if not is_scene_allowed() or visible:
 		return
 	show()
+	get_tree().paused = true
 
 func close_menu() -> void:
 	hide()
+	get_tree().paused = false
 
 func toggle_menu() -> void:
 	if visible:

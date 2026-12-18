@@ -1,11 +1,17 @@
 extends Node
 
+var dialog_layer: CanvasLayer
 var file_dialog: FileDialog
 var is_saving: bool = true
 var selected_file_path: String = "user://saveGame.json"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	dialog_layer = CanvasLayer.new()
+	dialog_layer.layer = 1026
+	dialog_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(dialog_layer)
 	
 	file_dialog = FileDialog.new()
 	file_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -14,10 +20,9 @@ func _ready() -> void:
 	file_dialog.mode_overrides_title = false
 	file_dialog.filters = PackedStringArray(["*.json ; JSON Save Files"])
 	file_dialog.file_selected.connect(_on_file_dialog_file_selected)
-	add_child(file_dialog)
+	dialog_layer.add_child(file_dialog)
 	file_dialog.always_on_top = true
 
-# --- OPEN SAVE POPUP (Lets the player type a file name) ---
 func open_save_dialog() -> void:
 	is_saving = true
 	file_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
@@ -25,9 +30,7 @@ func open_save_dialog() -> void:
 	file_dialog.current_file = selected_file_path.get_file()
 	file_dialog.invalidate()
 	file_dialog.popup_centered(Vector2i(600, 400))
-	file_dialog.always_on_top = true
 
-# --- OPEN LOAD POPUP (Lets the player pick an existing file) ---
 func open_load_dialog() -> void:
 	is_saving = false
 	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
@@ -35,21 +38,18 @@ func open_load_dialog() -> void:
 	file_dialog.current_file = ""
 	file_dialog.invalidate()
 	file_dialog.popup_centered(Vector2i(600, 400))
-	file_dialog.always_on_top = true
 
-# --- RUNS AUTOMATICALLY WHEN THE PLAYER CLICKS SAVE OR OPEN IN THE DIALOG ---
 func _on_file_dialog_file_selected(path: String) -> void:
 	if is_saving:
-		# Ensure the file ends with .json even if the user didn't type the extension
 		if path.get_extension().to_lower() != "json":
 			path += ".json"
 		save_game(path)
 	else:
 		load_game(path)
 
-
-# --- SAVE FUNCTION (JSON) ---
 func save_game(save_path: String = "") -> bool:
+	VariableTable.game_data["time"] = 0
+	
 	if save_path.is_empty():
 		save_path = selected_file_path
 
@@ -80,8 +80,6 @@ func save_game(save_path: String = "") -> bool:
 	print("Successfully saved JSON to: ", save_path)
 	return true
 
-
-# --- LOAD FUNCTION (JSON) ---
 func load_game(save_path: String = "") -> bool:
 	if save_path.is_empty():
 		save_path = selected_file_path

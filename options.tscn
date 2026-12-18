@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cm0qblr8iclcl"]
+
+[node name="options" type="CanvasLayer" unique_id=158579686]
+process_mode = 3
+layer = 10
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1658955062]
+offset_right = 1920.0
+offset_bottom = 1080.0

@@ -1,17 +1,18 @@
 ~ start
-???: [[Hello, I am Godot Buddy, your personal helper fiend!|Hi, I'm Godot Buddy, always here to help!]]
-Godot Buddy: Any questions?
+???: [[Hello, I am Sebastian, your personal helper friend!|Hi, I'm Sebastian, always here to help!]]
+Sebastian: Any questions?
 - No not yet.
-	Godot Buddy: Well I'm always here if you want to know anything more!
-Godot Buddy: For more information see the online documentation.
-Godot Buddy: Thats all for now, see you soon!
+	Sebastian: Well I'm always here if you want to know anything more!
+Sebastian: For more information see the online documentation.
+Sebastian: Thats all for now, see you soon!
+- Bye! => END
 - NOOOO DON'T LEAVE MEEEEE.
-	Godot Buddy: Sorry but I have to. Bye now. => END
+	Sebastian: Sorry but I have to. Bye now. => END
 - Finally you're done talking => rudeEnding
 => END
 ~ rudeEnding
-Godot Buddy: Rude! So rude! Have you ever had any manners!?
+Sebastian: Rude! So rude! Have you ever had any manners!?
 - Absolutely not.
-	Godot Buddy: You must either learn manners or leave my presence. Bye! => END
+	Sebastian: You must either learn manners or leave my presence. Bye! => END
 - I'm sorry.
-	Godot Buddy: It's fine, I was simply joking. Well, I must go. Bye now!
+	Sebastian: It's fine, I was simply joking. Well, I must go. Bye now! => END

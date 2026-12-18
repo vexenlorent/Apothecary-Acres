@@ -1,13 +1,31 @@
 extends CharacterBody2D
 
-@export var speed: float = 100.0
+@export var speed: float = 50.0
 
 @onready var sprites: Array[AnimatedSprite2D] = [
 	$AnimatedSprite2D,
-	$AnimatedSprite2D1
+	$AnimatedSprite2D1,
+	$AnimatedSprite2D2,
+	$AnimatedSprite2D3,
+	$AnimatedSprite2D4
 ]
 
 var last_direction: String = "down"
+
+func _process(delta: float) -> void:
+	if VariableTable.game_data["time"] == 120:
+		player_die()
+
+func player_die():
+	VariableTable.game_data["coins"] -= 100
+	reset("120death")
+
+func reset(a):
+	if a == "120death":
+		VariableTable.game_data["energy"] -= 50
+		position = Vector2(586, 117)
+	if a == "killed":
+		position = Vector2(586, 117)
 
 func _physics_process(_delta: float) -> void:
 	var direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")

@@ -112,7 +112,8 @@ _data = {
 &"progress": SubResource("Animation_qkmqt")
 }
 
-[node name="ExampleBalloon" type="CanvasLayer" unique_id=38036521]
+[node name="DialogueBalloon" type="CanvasLayer" unique_id=38036521]
+process_mode = 1
 layer = 100
 script = ExtResource("1_4emby")
 
