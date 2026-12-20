@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1")
-ignore_deprecated_errors = true
-load_from_unpacked = false
+log_level = 2
+game_version_validation = 2

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cb85yktpgxq7n"]
 
 [ext_resource type="Script" uid="uid://c68s0d8pdvd5n" path="res://addons/mod_loader/restart_notification.gd" id="1_mxg68"]
+[ext_resource type="Theme" uid="uid://7iju5yj1xu3r" path="res://theme.tres" id="2_o7cal"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2apd5"]
 bg_color = Color(0.253906, 0.253906, 0.253906, 1)
@@ -8,10 +9,6 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
 
 [sub_resource type="LabelSettings" id="LabelSettings_mmnnw"]
 font_size = 20
@@ -43,11 +40,13 @@ theme_override_constants/margin_bottom = 20
 
 [node name="VBoxContainer" type="BoxContainer" parent="ModLoaderNewHooks/CenterContainer/PanelContainer/MarginContainer" unique_id=1158348763]
 layout_mode = 2
+theme = ExtResource("2_o7cal")
 theme_override_constants/separation = 20
 vertical = true
 
 [node name="Label" type="Label" parent="ModLoaderNewHooks/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=701178623]
 layout_mode = 2
+theme = ExtResource("2_o7cal")
 text = "New mods will be applied after a restart."
 label_settings = SubResource("LabelSettings_mmnnw")
 horizontal_alignment = 1
@@ -58,6 +57,7 @@ alignment = 1
 
 [node name="Label" type="Label" parent="ModLoaderNewHooks/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/BoxContainer2" unique_id=1169451972]
 layout_mode = 2
+theme = ExtResource("2_o7cal")
 text = "Restarting in: "
 horizontal_alignment = 1
 
@@ -80,6 +80,7 @@ alignment = 1
 [node name="CancelButton" type="Button" parent="ModLoaderNewHooks/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/BoxContainer" unique_id=1792902730]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("2_o7cal")
 text = "Cancel Restart"
 
 [node name="Spacer" type="Control" parent="ModLoaderNewHooks/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/BoxContainer" unique_id=797467797]

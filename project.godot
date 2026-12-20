@@ -24,10 +24,11 @@ config/icon="uid://cwcgs2ov26ql5"
 
 ModLoaderStore="*uid://b6liyo8mpc6d8"
 ModLoader="*uid://chocgga262lwx"
+DialogueManager="*uid://c3rodes2l3gxb"
 VariableTable="*uid://b4e83t05mnr62"
 SaveManager="*uid://d0nf8o8a2wqjt"
 PauseMenu="*uid://bqkdlcyl3a8e1"
-DialogueManager="*uid://c3rodes2l3gxb"
+Options="*uid://bnunxl3050xst"
 
 [dialogue_manager]
 

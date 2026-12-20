@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://boqr7a777vbrf" path="res://Scripts/Save & Load/saveButton.gd" id="3_v270u"]
 [ext_resource type="Script" uid="uid://myebheu8qd0x" path="res://rotate.gd" id="3_y43jl"]
 [ext_resource type="Script" uid="uid://cpssg3ej4hqwu" path="res://Scripts/backButton - Copy.gd" id="4_rq11w"]
+[ext_resource type="Script" uid="uid://cdqm4i4cjrtq6" path="res://Scripts/optionsOpen.gd" id="5_iw6dd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("2_v270u")
@@ -19,41 +20,43 @@ layer = 1022
 script = ExtResource("1_50lgf")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1228168186]
+visible = false
 material = SubResource("ShaderMaterial_g4v7s")
-anchors_preset = -1
-anchor_left = 0.33100003
-anchor_top = 0.20500001
-anchor_right = 0.33100003
-anchor_bottom = 0.20500001
-offset_left = -2171.52
-offset_top = -1556.4
-offset_right = 3194.48
-offset_bottom = 2004.6
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 0.73333335)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=768592561]
-anchors_preset = -1
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 0.20400001
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.20400001
-offset_left = -52.0
-offset_top = 148.68
-offset_right = 47.0
-offset_bottom = 461.68
+anchor_bottom = 0.5
+offset_left = -49.5
+offset_top = -195.0
+offset_right = 49.5
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
 pivot_offset = Vector2(49.5, 0)
 theme = ExtResource("3_50lgf")
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=797268654]
-custom_minimum_size = Vector2(0, 72)
+visible = false
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme = ExtResource("3_50lgf")
 theme_override_font_sizes/font_size = 36
 text = "Paused"
 horizontal_alignment = 1
+vertical_alignment = 1
 script = ExtResource("3_y43jl")
 
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=460580514]
+visible = false
 layout_mode = 2
 text = "Resume"
 flat = true
@@ -62,26 +65,31 @@ flat = true
 layout_mode = 2
 text = "Options"
 flat = true
+script = ExtResource("5_iw6dd")
 
 [node name="Button3" type="Button" parent="VBoxContainer" unique_id=954539432]
+visible = false
 layout_mode = 2
 text = "Save"
 flat = true
 script = ExtResource("3_v270u")
 
 [node name="Button5" type="Button" parent="VBoxContainer" unique_id=2011113015]
+visible = false
 layout_mode = 2
 text = "Main Menu"
 flat = true
 script = ExtResource("4_rq11w")
 
 [node name="Button4" type="Button" parent="VBoxContainer" unique_id=1532332139]
+visible = false
 layout_mode = 2
 text = "Quit"
 flat = true
 script = ExtResource("3_rq11w")
 
 [connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button2" to="VBoxContainer/Button2" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/Button3" to="VBoxContainer/Button3" method="_on_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Button5" to="VBoxContainer/Button5" method="_on_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Button4" to="VBoxContainer/Button4" method="_on_quit_button_pressed"]

@@ -28,3 +28,12 @@ func start_rainbow_cycle() -> void:
 func _set_hue(hue: float) -> void:
 	# Color.from_hsv(hue, saturation, value) -> 0.85 saturation gives bright pastel-vibrant colors
 	modulate = Color.from_hsv(hue, 0.85, 1.0)
+
+func _process(delta: float) -> void:
+	# Set it initially after layout updates
+	center_pivot.call_deferred()
+	# Keep it centered if the text or size ever changes
+	resized.connect(center_pivot)
+
+func center_pivot() -> void:
+	pivot_offset = size / 2.0
