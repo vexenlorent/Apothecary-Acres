@@ -1,5 +1,7 @@
-extends Node
+extends Button
 
-func _on_pressed():
-	load("res://Scripts/options.gd")
-	Options.open_overlay()
+# Walks 3 levels up: Button2 -> VBoxContainer -> PanelContainer -> CanvasLayer
+@onready var parent_canvas: CanvasLayer = $"../.."
+
+func _on_options_button_pressed() -> void:
+	Options.open_overlay(parent_canvas)
